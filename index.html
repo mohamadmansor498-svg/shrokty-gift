@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>هدية لشروكتي</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- شاشة البداية (القطة + كلمة السر) -->
+    <div id="start-screen" class="start-screen">
+        <div class="cat-wrapper">
+            <img id="cat-image" src="images/samam.jpg" alt="قطة سعيدة">
+        </div>
+        <div id="password-box" class="password-box">
+            <h2>🔐 أدخل كلمة السر</h2>
+            <input type="text" id="password-input" placeholder="كلمة السر">
+            <button id="password-submit">دخول</button>
+            <p id="password-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- المشهد ثلاثي الأبعاد -->
+    <div id="main-content" style="display: none;">
+        <div id="three-container"></div>
+    </div>
+
+    <!-- نافذة السؤال الجانبية (تظهر فوق المشهد) -->
+    <div id="question-popup" class="question-popup" style="display: none;">
+        <div class="question-box">
+            <h3>💖 سؤال لشروكتي 💖</h3>
+            <p>هل أحببت هذه الهدية؟</p>
+            <div class="buttons-container">
+                <button id="yes-btn" class="answer-btn yes-btn">نعم 💕</button>
+                <button id="no-btn" class="answer-btn no-btn">لا 😢</button>
+            </div>
+            <div id="question-message" class="question-message"></div>
+        </div>
+    </div>
+
+    <!-- واجهة المغلف والسهم (نمط Windows 95) -->
+    <div id="envelope-game" class="envelope-game" style="display: none;">
+        <div class="window">
+            <div class="titlebar">
+                <span class="icon">💌</span>
+                <span class="title">رسالة</span>
+                <div class="controls">
+                    <span class="close" id="close-envelope">✖</span>
+                    <span>🗕</span>
+                    <span>🗖</span>
+                </div>
+            </div>
+            <div class="game-area">
+                <div id="envelope-container">
+                    <div id="envelope">
+                        <div class="seal"></div>
+                    </div>
+                    <div id="arrow">🏹</div>
+                    <div id="arrow-text">اسحب السهم نحو المغلف</div>
+                </div>
+                <div id="story-container" style="display: none;">
+                    <h3>💖 رسالة حب 💖</h3>
+                    <div id="story-text"></div>
+                    <div class="story-cursor">|</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- زر إيقاف الموسيقى -->
+    <button id="stop-music-btn" class="stop-music-btn" style="display: none;">🔇 إيقاف الموسيقى</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

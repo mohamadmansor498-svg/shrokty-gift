@@ -1,0 +1,453 @@
+/* ============================================= */
+/* style.css - هدية رقمية لشروكتي (نسخة نهائية) */
+/* ============================================= */
+
+/* ------ الأساسيات ------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #ffe4ec;
+    font-family: 'Courier New', Courier, monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ------ شاشة البداية ------ */
+.start-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    background: #fff0f5;
+    border: 4px solid #ffb7c5;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.cat-wrapper {
+    max-width: 280px;
+    margin: 0 auto 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 4px solid #ffb7c5;
+    background: white;
+    padding: 10px;
+}
+
+#cat-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.password-box {
+    background: #ffe4e9;
+    padding: 25px 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    border: 4px solid #ffb7c5;
+}
+
+.password-box h2 {
+    color: #c44569;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+#password-input {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 3px solid #ffb7c5;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+    background: white;
+    font-family: 'Courier New', monospace;
+}
+
+#password-submit {
+    background: #c44569;
+    color: white;
+    border: 3px solid #a13252;
+    padding: 10px 25px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: 0.2s;
+}
+
+#password-submit:hover {
+    background: #a13252;
+}
+
+.error-msg {
+    color: #d32f2f;
+    margin-top: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* ------ المشهد ثلاثي الأبعاد ------ */
+#main-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0a0a2a;
+    z-index: 0;
+}
+
+#three-container {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ------ نافذة السؤال الجانبية ------ */
+.question-popup {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    max-width: 250px;
+    background: none;
+    z-index: 2000;
+}
+
+.question-box {
+    background: rgba(255, 240, 245, 0.95);
+    border-radius: 20px;
+    padding: 18px 16px;
+    text-align: center;
+    border: 3px solid #c44569;
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.2);
+    animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.question-box h3 {
+    color: #c44569;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.question-box p {
+    color: #5a2a3a;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 55px;
+}
+
+.answer-btn {
+    padding: 8px 18px;
+    font-size: 1rem;
+    border: 3px solid #a13252;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    transition: 0.15s ease;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+}
+
+.yes-btn {
+    background: #c44569;
+    color: white;
+    border-color: #8e2a4b;
+}
+
+.no-btn {
+    background: #b0a0b0;
+    color: white;
+    border-color: #6e5a6e;
+    position: relative;
+    transition: left 0.15s ease, top 0.15s ease;
+}
+
+.question-message {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #c44569;
+    font-weight: bold;
+}
+
+/* ------ واجهة المغلف والسهم (نمط Windows 95) ------ */
+.envelope-game {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.window {
+    background: #ffe4ec;
+    border: 4px solid #c44569;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 550px;
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+.titlebar {
+    background: #c44569;
+    color: white;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #a13252;
+}
+
+.titlebar .icon {
+    font-size: 1.2rem;
+    margin-right: 8px;
+}
+
+.titlebar .title {
+    flex: 1;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.titlebar .controls span {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #ffb7c5;
+    border-radius: 4px;
+    text-align: center;
+    line-height: 24px;
+    font-size: 16px;
+    color: #5a2a3a;
+    cursor: pointer;
+    border: 2px solid #a13252;
+    margin-left: 4px;
+}
+
+.titlebar .controls span:hover {
+    background: #ff8aae;
+}
+
+.game-area {
+    padding: 30px 20px;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#envelope-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#envelope {
+    width: 160px;
+    height: 120px;
+    background: #ffb7c5;
+    border-radius: 12px 12px 0 0;
+    position: relative;
+    border: 4px solid #c44569;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#envelope .seal {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: #ffd700;
+    border-radius: 50%;
+    border: 3px solid #c44569;
+}
+
+#envelope::after {
+    content: '✉';
+    font-size: 50px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #c44569;
+}
+
+#arrow {
+    position: absolute;
+    bottom: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.1s;
+    z-index: 5;
+    color: #c44569;
+    text-shadow: 0 0 10px rgba(196,69,105,0.5);
+}
+
+#arrow:active {
+    cursor: grabbing;
+}
+
+#arrow-text {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    color: #c44569;
+    background: rgba(255,255,255,0.8);
+    padding: 6px 14px;
+    border-radius: 30px;
+    border: 2px solid #ffb7c5;
+    white-space: nowrap;
+}
+
+/* حاوية القصة (تظهر بعد فتح المغلف) */
+#story-container {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+}
+
+#story-container h3 {
+    color: #c44569;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+#story-text {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: #3a1a2a;
+    background: #fff5f8;
+    padding: 20px;
+    border-radius: 15px;
+    border: 3px solid #ffb7c5;
+    text-align: right;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.story-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.4rem;
+    background: #c44569;
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ------ زر إيقاف الموسيقى ------ */
+.stop-music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #c44569;
+    color: white;
+    border: 3px solid #a13252;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 2000;
+    font-family: 'Courier New', monospace;
+    display: none;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+}
+
+/* ------ الرسالة العائمة ------ */
+#floating-message {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff80ab;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    z-index: 1000;
+    border: 3px solid #c44569;
+    display: none;
+    white-space: nowrap;
+}
+
+/* ------ تحسينات الجوال ------ */
+@media (max-width: 768px) {
+    .question-popup {
+        bottom: 15px;
+        left: 15px;
+        max-width: 200px;
+    }
+    .question-box { padding: 12px; }
+    .question-box h3 { font-size: 1rem; }
+    .question-box p { font-size: 0.85rem; }
+    .answer-btn { font-size: 0.8rem; padding: 6px 12px; }
+    .window { width: 95%; }
+    #envelope { width: 120px; height: 90px; }
+    #envelope::after { font-size: 36px; }
+    #arrow { font-size: 36px; bottom: 15%; }
+    #arrow-text { font-size: 0.8rem; }
+    #story-text { font-size: 0.9rem; }
+    .stop-music-btn { padding: 8px 15px; font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+    .question-popup { max-width: 160px; }
+    .answer-btn { font-size: 0.7rem; padding: 4px 10px; }
+    #envelope { width: 100px; height: 75px; }
+    #arrow { font-size: 28px; }
+}
